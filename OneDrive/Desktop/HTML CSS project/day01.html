@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title>
+    <link rel="stylesheet" href="day01.css">
+</head>
+
+<body>
+
+    <main class="page">
+        <section class="login-card">
+            <div class="form-header">
+                <p class="tagline">Welcome back</p>
+                <h2>Login Form</h2>
+            </div>
+
+            <form onsubmit="return validateForm()">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="text" id="email" placeholder="Enter your email">
+                    <div id="emailError" class="error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="password" placeholder="Enter your password">
+                        <button type="button" class="password-toggle" onclick="togglePassword()"
+                            aria-label="Show password">
+                            &#128065;
+                        </button>
+                    </div>
+                    <div id="passwordError" class="error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile No</label>
+                    <input type="text" id="mobile" placeholder="10-digit mobile number">
+                    <div id="mobileError" class="error"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <select id="city">
+                        <option value="">-- Select City --</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Nagpur">Nagpur</option>
+                        <option value="Satara">Satara</option>
+                    </select>
+                    <div id="cityError" class="error"></div>
+                </div>
+
+                <div class="form-group">
+                    <span class="field-label">Gender</span>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="gender" value="Male">
+                            Male
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="Female">
+                            Female
+                        </label>
+                        <label>
+                            <input type="radio" name="gender" value="Other">
+                            Other
+                        </label>
+                    </div>
+                    <div id="genderError" class="error"></div>
+                </div>
+
+                <input type="submit" value="Login" class="submit-btn">
+
+            </form>
+        </section>
+    </main>
+
+    <script>
+        function togglePassword() {
+            let pass = document.getElementById("password");
+            let toggleBtn = document.querySelector(".password-toggle");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+                toggleBtn.innerHTML = "&#128584;";
+                toggleBtn.setAttribute("aria-label", "Hide password");
+            } else {
+                pass.type = "password";
+                toggleBtn.innerHTML = "&#128065;";
+                toggleBtn.setAttribute("aria-label", "Show password");
+            }
+        }
+
+        function validateForm() {
+
+            let isValid = true;
+
+            // clear errors
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+            document.getElementById("mobileError").innerHTML = "";
+            document.getElementById("cityError").innerHTML = "";
+            document.getElementById("genderError").innerHTML = "";
+
+            let email = document.getElementById("email").value;
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            if (email === "") {
+                document.getElementById("emailError").innerHTML = "Email is required";
+                isValid = false;
+            } else if (!email.match(emailPattern)) {
+                document.getElementById("emailError").innerHTML = "Invalid email format";
+                isValid = false;
+            }
+
+            let password = document.getElementById("password").value;
+            let passPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{6,}$/;
+
+            if (password === "") {
+                document.getElementById("passwordError").innerHTML = "Password is required";
+                isValid = false;
+            } else if (!passPattern.test(password)) {
+                document.getElementById("passwordError").innerHTML =
+                    "Min 6 chars, 1 number, 1 special character required";
+                isValid = false;
+            }
+
+            let mobile = document.getElementById("mobile").value;
+            let mobilePattern = /^[0-9]{10}$/;
+
+            if (mobile === "") {
+                document.getElementById("mobileError").innerHTML = "Mobile number is required";
+                isValid = false;
+            } else if (!mobilePattern.test(mobile)) {
+                document.getElementById("mobileError").innerHTML = "Enter valid 10-digit number";
+                isValid = false;
+            }
+
+            let city = document.getElementById("city").value;
+
+            if (city === "") {
+                document.getElementById("cityError").innerHTML = "Please select a city";
+                isValid = false;
+            }
+
+            let gender = document.querySelector('input[name="gender"]:checked');
+
+            if (!gender) {
+                document.getElementById("genderError").innerHTML = "Please select gender";
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert("Form submitted successfully!");
+                document.querySelector("form").reset();
+            }
+
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>
